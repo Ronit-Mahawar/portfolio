@@ -46,7 +46,7 @@ export const profile = {
 
   projects: [
     {
-      name: "Voice Review Agent",
+      name: "Charcha",
       status: "building",
       desc: "Calls customers after a purchase and turns the conversation into structured review data.",
       stack: ["Python", "STT / TTS", "LLM"],
