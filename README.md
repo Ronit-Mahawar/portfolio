@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ronit.dev
 
-## Getting Started
-
-First, run the development server:
+Personal portfolio. Next.js 16 (App Router, Cache Components) + TypeScript + Tailwind 4.
+Design references live in `design/`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| All content (name, projects, links, usernames) | `src/content/profile.ts` |
+| Theme tokens, frame lines, hatch strips | `src/app/globals.css` |
+| Hero: draggable letters + type guides | `src/components/Hero.tsx` |
+| Claude mascot that walks/climbs the lines | `src/components/Mascot.tsx` |
+| Glowing pixel-grid name in the footer | `src/components/PixelName.tsx` |
+| Accent picker + footer | `src/components/Footer.tsx` |
+| GitHub / LeetCode calendars (cached 1h) | `src/lib/activity.ts`, `src/components/ActivityGraph.tsx` |
+| ⌘K palette, human/agent view | `src/components/Overlay.tsx` |
+| Ask-about-me answers, `/llms.txt` | `src/lib/knowledge.ts`, `src/app/api/ask`, `src/app/llms.txt` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## To fill in
 
-## Learn More
+In `src/content/profile.ts`: `github`, `leetcode`, `email`, `linkedin`, `bookCall`, `sourceRepo`,
+project `live`/`source` links. Put `resume.pdf` in `public/`.
 
-To learn more about Next.js, take a look at the following resources:
+Project pictures: drop a screenshot (16:11 or 16:10, e.g. 1600×1100) in `public/projects/` and set
+`image: "/projects/<name>.png"` on the project. Add `video: "/projects/<name>.mp4"` to get a play button
+that opens the clip. `art` picks the hover poster: `swirl`, `sunburst`, `rings` or `waves`.
+Stack names with an icon (see `src/components/TechIcons.tsx`) show as icons; others show as text.
+The activity graphs show "sample data" until the usernames are set.
+Optional: `GITHUB_TOKEN` env var to use the official GraphQL API instead of the public mirror.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Mascot
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Any element with `data-rail` is a line the mascot can stand on (`<Rule />` and `<HatchStrip />` add them).
+To change lines it walks to the column's side line and climbs it. It follows the section in view,
+runs towards the cursor when you hover near its line, and hops/talks when clicked.

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ronit — Portfolio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF9}
+a{color:#18181B;text-decoration:none}a:hover{color:#1F4FD1}
+.grid-bg{background-image:linear-gradient(rgba(24,24,27,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(24,24,27,.045) 1px,transparent 1px);background-size:32px 32px}
+.mono{font-family:'Geist Mono',monospace}
+.rule{position:relative;border-top:1px solid #E4E4E7}
+.plus{position:absolute;top:-7px;width:13px;height:13px;color:#A1A1AA}
+.hatch{background-image:repeating-linear-gradient(135deg,rgba(24,24,27,.06) 0 1px,transparent 1px 7px)}
+@keyframes hop{0%{transform:translateY(-26px)}55%{transform:translateY(0)}72%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.bob{animation:hop .55s ease-out}
+.bob svg{animation:idle 1.6s ease-in-out .6s infinite}
+.cell{transition:background-color .35s ease}
+</style>
+</helmet>
+<div class="grid-bg" style="min-height:100vh;background-color:#FAFAF9;color:#18181B;font-family:'Geist',system-ui,sans-serif;font-size:15px;line-height:1.6;padding:0 24px">
+<div style="max-width:880px;margin:0 auto;border-left:1px solid #E4E4E7;border-right:1px solid #E4E4E7;background:#FAFAF9">
+
+<nav style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px">
+<a href="#top" class="mono" style="font-size:13px;font-weight:500">ronit<span style="color:#1F4FD1">.</span>dev</a>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;font-size:13px">
+<a href="#work" style="color:#52525B">work</a><a href="#exp" style="color:#52525B">experience</a><a href="#contact" style="color:#52525B">contact</a>
+<button class="mono" style="font-size:11px;color:#52525B;background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:6px 9px;min-height:32px;cursor:pointer">⌘ K</button>
+</div>
+</nav>
+
+<div class="rule"><svg class="plus" style="left:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg><svg class="plus" style="right:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg></div>
+
+<header id="top" style="padding:64px 24px 40px;position:relative">
+<sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;right:24px;top:28px;display:flex;align-items:flex-end;gap:8px">
+<span class="mono" style="font-size:11px;color:#52525B;background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:4px 8px;margin-bottom:30px">{{b0}}</span>
+<button aria-label="Mascot — click to make it hop" onClick="{{hop}}" class="bob" style="background:none;border:none;padding:0;cursor:pointer;width:44px;height:48px"><svg width="44" height="48" viewBox="0 0 12 13" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="10" height="2" fill="#18181B"/><rect x="2" y="2" width="8" height="8" fill="#1F4FD1"/><rect x="2" y="3" width="8" height="1" fill="#4F74DE"/><rect x="2" y="7" width="8" height="1" fill="#4F74DE"/><rect x="3" y="4" width="2" height="2" fill="#fff"/><rect x="7" y="4" width="2" height="2" fill="#fff"/><rect x="4" y="5" width="1" height="1" fill="#18181B"/><rect x="8" y="5" width="1" height="1" fill="#18181B"/><rect x="1" y="10" width="10" height="2" fill="#18181B"/><rect x="3" y="12" width="1" height="1" fill="#18181B"/><rect x="8" y="12" width="1" height="1" fill="#18181B"/></svg></button>
+</div>
+</sc-if>
+<div class="mono" style="display:flex;align-items:center;gap:8px;font-size:11px;color:#71717A"><span style="width:6px;height:6px;border-radius:50%;background:#16A34A"></span>open to AI engineering roles · delhi</div>
+<h1 style="font-size:44px;line-height:1.08;letter-spacing:-.035em;font-weight:500;margin:14px 0 0;max-width:620px">Ronit<br><span style="color:#8A8A92">AI &amp; full-stack engineer. I build agents that ship.</span></h1>
+<p style="margin:20px 0 0;max-width:600px;color:#52525B">Final-year IT at MAIT ’27. Interned at HexaHealth building an internal AI assistant. Now building a voice agent that calls customers and collects reviews.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px">
+<a href="#" style="background:#18181B;color:#FAFAF9;border-radius:6px;padding:9px 14px;font-size:13px;font-weight:500;min-height:38px;box-sizing:border-box;display:flex;align-items:center">Resume ↓</a>
+<a href="#" style="background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:9px 14px;font-size:13px;min-height:38px;box-sizing:border-box;display:flex;align-items:center;gap:8px">Ask about me <span class="mono" style="font-size:10px;color:#71717A">⌘K</span></a>
+<a href="#" style="background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:9px 14px;font-size:13px;min-height:38px;box-sizing:border-box;display:flex;align-items:center">GitHub</a>
+<a href="#" style="background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:9px 14px;font-size:13px;min-height:38px;box-sizing:border-box;display:flex;align-items:center">LinkedIn</a>
+</div>
+</header>
+
+<div class="rule"><svg class="plus" style="left:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg><svg class="plus" style="right:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg></div>
+
+<section id="work">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid #E4E4E7;position:relative">
+<span class="mono" style="font-size:11px;color:#71717A">/work</span>
+<sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:24px;bottom:0;display:flex;align-items:flex-end;gap:8px">
+<span class="mono" style="font-size:11px;color:#52525B;background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:4px 8px;margin-bottom:30px">{{b1}}</span>
+<button aria-label="Mascot — click to make it hop" onClick="{{hop}}" class="bob" style="background:none;border:none;padding:0;cursor:pointer;width:44px;height:48px"><svg width="44" height="48" viewBox="0 0 12 13" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="10" height="2" fill="#18181B"/><rect x="2" y="2" width="8" height="8" fill="#1F4FD1"/><rect x="2" y="3" width="8" height="1" fill="#4F74DE"/><rect x="2" y="7" width="8" height="1" fill="#4F74DE"/><rect x="3" y="4" width="2" height="2" fill="#fff"/><rect x="7" y="4" width="2" height="2" fill="#fff"/><rect x="4" y="5" width="1" height="1" fill="#18181B"/><rect x="8" y="5" width="1" height="1" fill="#18181B"/><rect x="1" y="10" width="10" height="2" fill="#18181B"/><rect x="3" y="12" width="1" height="1" fill="#18181B"/><rect x="8" y="12" width="1" height="1" fill="#18181B"/></svg></button>
+</div>
+</sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="4">
+<article style="padding:20px 24px 24px;border-bottom:1px solid #E4E4E7;border-right:{{p.br}};display:flex;flex-direction:column;gap:10px">
+<div class="hatch" style="height:140px;border:1px solid #E4E4E7;border-radius:6px;display:flex;align-items:flex-end;padding:10px;box-sizing:border-box"><span class="mono" style="font-size:10px;color:#71717A;background:#FAFAF9;padding:2px 6px;border:1px solid #E4E4E7;border-radius:4px">{{p.demo}}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px">
+<h3 style="margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em">{{p.name}}</h3>
+<span class="mono" style="font-size:10px;color:#71717A">{{p.status}}</span>
+</div>
+<p style="margin:0;color:#52525B;font-size:14px">{{p.desc}}</p>
+<div class="mono" style="font-size:11px;color:#71717A">{{p.tags}}</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="exp">
+<div style="padding:14px 24px;border-bottom:1px solid #E4E4E7"><span class="mono" style="font-size:11px;color:#71717A">/experience</span></div>
+<div style="padding:18px 24px;border-bottom:1px solid #E4E4E7;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px"><span style="font-weight:500">HexaHealth <span style="color:#71717A;font-weight:400">· SWE Intern · Ask HealthGPT, Employee Dashboard</span></span><span class="mono" style="font-size:11px;color:#71717A">summer 2026</span></div>
+<div style="padding:18px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px"><span style="font-weight:500">MAIT, Delhi <span style="color:#71717A;font-weight:400">· B.Tech, Information Technology</span></span><span class="mono" style="font-size:11px;color:#71717A">2023 — 2027</span></div>
+</section>
+
+<div class="rule"><svg class="plus" style="left:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg><svg class="plus" style="right:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg></div>
+
+<section>
+<div style="display:flex;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #E4E4E7;position:relative">
+<span class="mono" style="font-size:11px;color:#71717A">/activity</span>
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:24px;bottom:0;display:flex;align-items:flex-end;gap:8px">
+<span class="mono" style="font-size:11px;color:#52525B;background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:4px 8px;margin-bottom:30px">{{b2}}</span>
+<button aria-label="Mascot — click to make it hop" onClick="{{hop}}" class="bob" style="background:none;border:none;padding:0;cursor:pointer;width:44px;height:48px"><svg width="44" height="48" viewBox="0 0 12 13" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="10" height="2" fill="#18181B"/><rect x="2" y="2" width="8" height="8" fill="#1F4FD1"/><rect x="2" y="3" width="8" height="1" fill="#4F74DE"/><rect x="2" y="7" width="8" height="1" fill="#4F74DE"/><rect x="3" y="4" width="2" height="2" fill="#fff"/><rect x="7" y="4" width="2" height="2" fill="#fff"/><rect x="4" y="5" width="1" height="1" fill="#18181B"/><rect x="8" y="5" width="1" height="1" fill="#18181B"/><rect x="1" y="10" width="10" height="2" fill="#18181B"/><rect x="3" y="12" width="1" height="1" fill="#18181B"/><rect x="8" y="12" width="1" height="1" fill="#18181B"/></svg></button>
+</div>
+</sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
+<sc-for list="{{graphs}}" as="g" hint-placeholder-count="2">
+<div style="padding:18px 24px;border-right:{{g.br}}">
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px"><span style="font-weight:500">{{g.label}}</span><span class="mono" style="font-size:11px;color:#71717A">{{g.meta}}</span></div>
+<div style="display:flex;gap:3px"><sc-for list="{{g.weeks}}" as="w" hint-placeholder-count="22"><div style="display:flex;flex-direction:column;gap:3px"><sc-for list="{{w.days}}" as="d" hint-placeholder-count="7"><span style="width:10px;height:10px;border-radius:2px;background:{{d.c}};display:block"></span></sc-for></div></sc-for></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div class="rule"><svg class="plus" style="left:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg><svg class="plus" style="right:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg></div>
+
+<section id="contact" style="padding:40px 24px;position:relative">
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:24px;top:24px;display:flex;align-items:flex-end;gap:8px">
+<span class="mono" style="font-size:11px;color:#52525B;background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:4px 8px;margin-bottom:30px">{{b3}}</span>
+<button aria-label="Mascot — click to make it hop" onClick="{{hop}}" class="bob" style="background:none;border:none;padding:0;cursor:pointer;width:44px;height:48px"><svg width="44" height="48" viewBox="0 0 12 13" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="10" height="2" fill="#18181B"/><rect x="2" y="2" width="8" height="8" fill="#1F4FD1"/><rect x="2" y="3" width="8" height="1" fill="#4F74DE"/><rect x="2" y="7" width="8" height="1" fill="#4F74DE"/><rect x="3" y="4" width="2" height="2" fill="#fff"/><rect x="7" y="4" width="2" height="2" fill="#fff"/><rect x="4" y="5" width="1" height="1" fill="#18181B"/><rect x="8" y="5" width="1" height="1" fill="#18181B"/><rect x="1" y="10" width="10" height="2" fill="#18181B"/><rect x="3" y="12" width="1" height="1" fill="#18181B"/><rect x="8" y="12" width="1" height="1" fill="#18181B"/></svg></button>
+</div>
+</sc-if>
+<h2 style="margin:0;font-size:22px;font-weight:500;letter-spacing:-.02em">Hiring for AI or backend roles?</h2>
+<p style="margin:6px 0 0;color:#52525B">The email comes pre-filled — just add the role.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
+<a href="#" style="background:#18181B;color:#FAFAF9;border-radius:6px;padding:9px 14px;font-size:13px;font-weight:500;min-height:38px;box-sizing:border-box;display:flex;align-items:center">Email me</a>
+<a href="#" style="background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:9px 14px;font-size:13px;min-height:38px;box-sizing:border-box;display:flex;align-items:center">Book 15 min</a>
+</div>
+</section>
+
+<div class="rule"><svg class="plus" style="left:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg><svg class="plus" style="right:-7px" viewBox="0 0 13 13" stroke="currentColor" aria-hidden="true"><path d="M6.5 0v13M0 6.5h13"/></svg></div>
+
+<footer style="padding:28px 24px 24px;position:relative">
+<sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:24px;top:-6px;display:flex;align-items:flex-end;gap:8px">
+<button aria-label="Mascot — click to make it hop" onClick="{{hop}}" class="bob" style="background:none;border:none;padding:0;cursor:pointer;width:44px;height:48px"><svg width="44" height="48" viewBox="0 0 12 13" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="10" height="2" fill="#18181B"/><rect x="2" y="2" width="8" height="8" fill="#1F4FD1"/><rect x="2" y="3" width="8" height="1" fill="#4F74DE"/><rect x="2" y="7" width="8" height="1" fill="#4F74DE"/><rect x="3" y="4" width="2" height="2" fill="#fff"/><rect x="7" y="4" width="2" height="2" fill="#fff"/><rect x="4" y="5" width="1" height="1" fill="#18181B"/><rect x="8" y="5" width="1" height="1" fill="#18181B"/><rect x="1" y="10" width="10" height="2" fill="#18181B"/><rect x="3" y="12" width="1" height="1" fill="#18181B"/><rect x="8" y="12" width="1" height="1" fill="#18181B"/></svg></button>
+<span class="mono" style="font-size:11px;color:#52525B;background:#fff;border:1px solid #E4E4E7;border-radius:6px;padding:4px 8px;margin-bottom:30px">{{b4}}</span>
+</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(29,minmax(0,1fr));gap:3px;margin-top:44px" onMouseLeave="{{noop}}">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="203">
+<span class="cell" onMouseEnter="{{c.enter}}" style="display:block;aspect-ratio:1/1;border-radius:3px;background:{{c.bg}};border:1px solid {{c.bd}};box-sizing:border-box"></span>
+</sc-for>
+</div>
+<div class="mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:20px;font-size:11px;color:#71717A"><span>© 2026 ronit · built in delhi</span><span>hover the name ↑</span></div>
+</footer>
+
+</div>
+<div style="height:48px"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { spot: 0, lit: {} }; }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      const now = Date.now(), lit = this.state.lit, next = {};
+      let changed = false;
+      for (const k in lit) { if (now - lit[k].t < 1100) next[k] = lit[k]; else changed = true; }
+      if (changed) this.setState({ lit: next });
+    }, 120);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const L = {
+      R: ['11110','10001','10001','11110','10100','10010','10001'],
+      O: ['01110','10001','10001','10001','10001','10001','01110'],
+      N: ['10001','11001','10101','10011','10001','10001','10001'],
+      I: ['11111','00100','00100','00100','00100','00100','11111'],
+      T: ['11111','00100','00100','00100','00100','00100','00100']
+    };
+    const word = 'RONIT', palette = ['#1F4FD1','#16A34A','#EA580C','#DB2777','#CA8A04','#7C3AED'];
+    const lit = this.state.lit || {};
+    const cells = [];
+    for (let r = 0; r < 7; r++) {
+      for (let col = 0; col < 29; col++) {
+        const li = Math.floor(col / 6), lc = col % 6;
+        const on = lc < 5 && li < word.length && L[word[li]][r][lc] === '1';
+        const k = r * 29 + col, hit = lit[k];
+        cells.push({
+          bg: hit ? hit.c : (on ? '#18181B' : 'transparent'),
+          bd: hit ? hit.c : (on ? '#18181B' : '#E4E4E7'),
+          enter: () => {
+            const c = palette[Math.floor(Math.random() * palette.length)];
+            this.setState({ lit: { ...this.state.lit, [k]: { c, t: Date.now() } } });
+          }
+        });
+      }
+    }
+    const shades = ['#EDEDEF','#C7D3F6','#8DA6EC','#4F74DE','#1F4FD1'];
+    const mk = (seed) => Array.from({ length: 22 }, (_, w) => ({
+      days: Array.from({ length: 7 }, (_, d) => {
+        const v = Math.abs(Math.sin((w + 2) * (d + 1) * seed)) * 5;
+        const lvl = w > 13 ? Math.min(4, Math.floor(v) + 1) : Math.floor(v * 0.7);
+        return { c: shades[Math.max(0, Math.min(4, lvl))] };
+      })
+    }));
+    const spot = this.state.spot;
+    return {
+      s0: spot === 0, s1: spot === 1, s2: spot === 2, s3: spot === 3, s4: spot === 4,
+      b0: 'hi! click me', b1: 'real projects, real demos', b2: 'try ⌘K, ask anything', b3: 'he replies fast, promise', b4: 'psst, press j',
+      hop: () => this.setState({ spot: (this.state.spot + 1) % 5 }),
+      noop: () => {},
+      cells,
+      projects: [
+        { name: 'Voice Review Agent', status: 'building', desc: 'Calls customers after a purchase and turns the conversation into structured review data.', tags: 'python · stt/tts · llm', demo: '▶ 0:45 call recording' },
+        { name: 'StockSense', status: 'agent', desc: 'Autonomous agent that finds dead stock and plans how to liquidate it.', tags: 'agents · python', demo: '▶ 0:38 walkthrough' },
+        { name: 'AI Code Reviewer', status: 'live', desc: 'Leaves line-level review comments on GitHub pull requests.', tags: 'github api · llm', demo: '▶ 0:30 PR demo' },
+        { name: 'AffectLens', status: 'shipped', desc: 'Multimodal sentiment analysis across video, audio and text.', tags: 'multimodal · python', demo: '▶ 0:40 demo' }
+      ].map((p, i) => ({ ...p, br: i % 2 === 0 ? '1px solid #E4E4E7' : 'none' })),
+      graphs: [
+        { label: 'GitHub', meta: '[N] contributions', weeks: mk(0.37), br: '1px solid #E4E4E7' },
+        { label: 'LeetCode', meta: '[N] solved', weeks: mk(0.71), br: 'none' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
