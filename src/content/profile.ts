@@ -36,12 +36,12 @@ export const profile = {
   intro:
     "Final-year IT at MAIT ’27. Interned at HexaHealth building an internal AI assistant. Now building a voice agent that calls customers and collects reviews.",
 
-  email: "you@example.com", // TODO: your email (used by the contact form mailto)
+  email: "ronnitmahawar14@gmail.com", // TODO: your email (used by the contact form mailto)
   resume: "/resume.pdf", // TODO: drop resume.pdf into /public
   bookCall: "https://cal.com/", // TODO: your booking link
   github: "Ronit-Mahawar",
   leetcode: "RONIT_MAHAWAR",
-  linkedin: "https://www.linkedin.com/", // TODO: full LinkedIn URL
+  linkedin: "https://www.linkedin.com/in/ronitmahawar/", // TODO: full LinkedIn URL
   sourceRepo: "https://github.com/Ronit-Mahawar/portfolio",
 
   projects: [
