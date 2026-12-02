@@ -42,7 +42,7 @@ export const profile = {
   github: "Ronit-Mahawar",
   leetcode: "RONIT_MAHAWAR",
   linkedin: "https://www.linkedin.com/", // TODO: full LinkedIn URL
-  sourceRepo: "https://github.com/", // TODO: this site's repo
+  sourceRepo: "https://github.com/Ronit-Mahawar/portfolio",
 
   projects: [
     {
