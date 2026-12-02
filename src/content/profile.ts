@@ -51,6 +51,7 @@ export const profile = {
       desc: "Calls customers after a purchase and turns the conversation into structured review data.",
       stack: ["Python", "STT / TTS", "LLM"],
       art: "swirl",
+      image: "/projects/voice-review-agent.webp",
     },
     {
       name: "AI Code Reviewer",
@@ -63,10 +64,12 @@ export const profile = {
     },
     {
       name: "AffectLens",
-      status: "shipped",
+      status: "live",
       desc: "Multimodal sentiment analysis across video, audio and text.",
       stack: ["Multimodal", "Python"],
       art: "waves",
+      image: "/projects/affectlens.png",
+      live: "https://affectlens-landing.vercel.app/",
     },
   ] as Project[],
 
