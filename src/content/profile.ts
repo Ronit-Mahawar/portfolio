@@ -38,7 +38,7 @@ export const profile = {
 
   email: "ronnitmahawar14@gmail.com", // TODO: your email (used by the contact form mailto)
   resume: "/resume.pdf", // TODO: drop resume.pdf into /public
-  bookCall: "https://cal.com/", // TODO: your booking link
+  bookCall: "https://cal.com/ronit-mahawar-rycooe/15min",
   github: "Ronit-Mahawar",
   leetcode: "RONIT_MAHAWAR",
   linkedin: "https://www.linkedin.com/in/ronitmahawar/", // TODO: full LinkedIn URL

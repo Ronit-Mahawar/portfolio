@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/content/profile";
+import { openBooking } from "@/lib/booking";
 import { BotIcon, SearchIcon, UserIcon } from "./Icons";
 
 type Cmd = { id: string; label: string; hint: string; run: () => void };
@@ -28,6 +29,7 @@ export function Overlay({ markdown }: { markdown: string }) {
       { id: "activity", label: "GitHub & LeetCode activity", hint: "/activity", run: () => go("activity") },
       { id: "contact", label: "Get in touch", hint: "/contact", run: () => go("contact") },
       { id: "resume", label: "Download resume", hint: "pdf", run: () => window.open(profile.resume, "_blank") },
+      { id: "book", label: "Book a 15 min call", hint: "cal.com", run: () => openBooking() },
       {
         id: "theme",
         label: "Toggle light / dark",

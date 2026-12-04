@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { profile } from "@/content/profile";
+import { openBooking, preloadBooking } from "@/lib/booking";
 import { ArrowUpRight } from "./Icons";
 
 const WHEN = ["in 8 weeks", "in 3 months", "whenever it's right"];
@@ -58,7 +59,18 @@ export function Contact() {
             <ArrowUpRight size={16} />
           </span>
         </a>
-        <a href={profile.bookCall} target="_blank" rel="noreferrer" className="btn">
+        <a
+          href={profile.bookCall}
+          target="_blank"
+          rel="noreferrer"
+          className="btn"
+          onMouseEnter={preloadBooking}
+          onFocus={preloadBooking}
+          onClick={(e) => {
+            e.preventDefault();
+            openBooking();
+          }}
+        >
           Book 15 min
         </a>
         <span className="mono ml-2 text-[12px] text-faint">opens your mail app, pre-filled</span>
