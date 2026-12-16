@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { fullName, profile } from "@/content/profile";
+import { festiveBoot } from "@/lib/season";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -23,12 +24,13 @@ export const viewport: Viewport = {
 
 // Applies the saved theme + accent before first paint (no flash).
 const boot = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;var a=localStorage.getItem('accent');if(a)document.documentElement.style.setProperty('--accent',a)}catch(e){}`;
+const bootFestive = `try{${festiveBoot}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-theme="dark" className={`${geistSans.variable} ${geistMono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <script dangerouslySetInnerHTML={{ __html: boot + bootFestive }} />
       </head>
       <body>{children}</body>
     </html>

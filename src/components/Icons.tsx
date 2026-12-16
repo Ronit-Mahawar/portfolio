@@ -72,3 +72,8 @@ export const LeetCodeIcon = ({ size }: P) => (
     <path d="M14 4 7 11a2.8 2.8 0 0 0 0 4l3 3a2.8 2.8 0 0 0 4 0l2-2M8 13h11M15 4l-1-1" />
   </svg>
 );
+export const SnowflakeIcon = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.6 10.4l3.4-1-1-3.4M18 6l-1 3.4 3.4 1M3.6 13.6l3.4 1-1 3.4M18 18l-1-3.4 3.4-1" />
+  </svg>
+);

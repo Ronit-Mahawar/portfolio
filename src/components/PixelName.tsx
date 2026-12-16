@@ -22,6 +22,8 @@ export function PixelName({ text }: { text: string }) {
     let heat = new Float32Array(0);
     let raf = 0, running = false, visible = true;
     let accent = "#d97757", base = "rgba(255,255,255,.07)", edge = "rgba(255,255,255,.12)";
+    let festive = false, dark = true;
+    const XMAS = ["#ff5a5f", "#3ddc84", "#ffc940"];
     let px = -1e4, py = -1e4, lastX = -1e4, lastY = -1e4;
 
     const readColors = () => {
@@ -29,6 +31,8 @@ export function PixelName({ text }: { text: string }) {
       accent = cs.getPropertyValue("--accent").trim() || accent;
       base = cs.getPropertyValue("--cell").trim() || base;
       edge = cs.getPropertyValue("--line").trim() || edge;
+      festive = document.documentElement.dataset.festive === "xmas";
+      dark = document.documentElement.dataset.theme !== "light";
     };
 
     const build = () => {
@@ -102,15 +106,27 @@ export function PixelName({ text }: { text: string }) {
         const h = heat[i];
         if (h > 0.01) {
           hot = true;
+          // Christmas: cells glow in red / green / gold diagonal stripes
+          const glow = festive ? XMAS[((i % cols) + Math.floor(i / cols)) % 3] : accent;
           ctx.globalAlpha = Math.min(1, h);
-          ctx.fillStyle = accent;
+          ctx.fillStyle = glow;
           if (h > 0.55) {
-            ctx.shadowColor = accent;
+            ctx.shadowColor = glow;
             ctx.shadowBlur = 12 * h;
           }
           ctx.fillRect(x, y, s, s);
           ctx.shadowBlur = 0;
           ctx.globalAlpha = 1;
+        }
+        // Christmas: snow sitting on every cell with nothing above it
+        if (festive && (i < cols || !mask[i - cols])) {
+          const cap = Math.max(2, s * (0.3 + ((i * 13) % 5) * 0.07));
+          ctx.fillStyle = dark ? "rgba(244,246,250,0.92)" : "#ffffff";
+          ctx.fillRect(x - 1, y - 2, s + 2, cap);
+          if (!dark) {
+            ctx.strokeStyle = "rgba(100,116,139,0.4)";
+            ctx.strokeRect(x - 0.5, y - 1.5, s + 1, cap);
+          }
         }
       }
       return hot;
@@ -181,7 +197,7 @@ export function PixelName({ text }: { text: string }) {
       readColors();
       draw();
     });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme"] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme", "data-festive"] });
     document.fonts.ready.then(build);
 
     return () => {

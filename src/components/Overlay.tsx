@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/content/profile";
 import { openBooking } from "@/lib/booking";
+import { toggleFestive } from "@/lib/festive";
 import { BotIcon, SearchIcon, UserIcon } from "./Icons";
 
 type Cmd = { id: string; label: string; hint: string; run: () => void };
@@ -41,6 +42,7 @@ export function Overlay({ markdown }: { markdown: string }) {
           try { localStorage.setItem("theme", next); } catch {}
         },
       },
+      { id: "xmas", label: "Let it snow (Christmas mode)", hint: "❄ on / off", run: toggleFestive },
       { id: "agent", label: "View as an agent (Markdown)", hint: "view", run: () => setAgent(true) },
       { id: "email", label: "Copy email", hint: profile.email, run: () => navigator.clipboard?.writeText(profile.email) },
     ],

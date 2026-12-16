@@ -6,10 +6,12 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { HatchStrip, Rule } from "@/components/Frame";
 import { Hero } from "@/components/Hero";
+import { Lights } from "@/components/Lights";
 import { GitHubIcon, LeetCodeIcon } from "@/components/Icons";
 import { Mascot } from "@/components/Mascot";
 import { Nav } from "@/components/Nav";
 import { Overlay } from "@/components/Overlay";
+import { Snow } from "@/components/Snow";
 import { EducationSection, ExperienceSection, SectionHead, StackSection, Work } from "@/components/Sections";
 
 export default async function Home() {
@@ -21,6 +23,7 @@ export default async function Home() {
         <div className="frame-inner">
           <Nav />
           <Rule id="top" />
+          <Lights />
           <Hero />
           <Rule id="hero" />
 
@@ -57,6 +60,7 @@ export default async function Home() {
           <Footer year={github.today.slice(0, 4)} />
         </div>
       </div>
+      <Snow />
       <Mascot />
       <Overlay markdown={toMarkdown()} />
     </div>

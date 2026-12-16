@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { profile } from "@/content/profile";
-import { MoonIcon, SunIcon } from "./Icons";
+import { toggleFestive, useFestive, useInSeason } from "@/lib/festive";
+import { MoonIcon, SnowflakeIcon, SunIcon } from "./Icons";
 
 export function openPalette(query?: string) {
   window.dispatchEvent(new CustomEvent("open-palette", { detail: query }));
@@ -10,6 +11,8 @@ export function openPalette(query?: string) {
 
 export function Nav() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const festive = useFestive();
+  const season = useInSeason();
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -43,6 +46,17 @@ export function Nav() {
         >
           ⌘ K
         </button>
+        {(season || festive) && (
+          <button
+            onClick={toggleFestive}
+            className={`icon-btn ${festive ? "text-accent" : ""}`}
+            aria-label={festive ? "Turn off Christmas mode" : "Let it snow"}
+            aria-pressed={festive}
+            title={festive ? "Stop the snow" : "Let it snow"}
+          >
+            <SnowflakeIcon size={19} />
+          </button>
+        )}
         <button onClick={toggle} className="icon-btn" aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
           {theme === "dark" ? <SunIcon size={20} /> : <MoonIcon size={18} />}
         </button>
