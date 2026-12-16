@@ -23,7 +23,6 @@ export function PixelName({ text }: { text: string }) {
     let raf = 0, running = false, visible = true;
     let accent = "#d97757", base = "rgba(255,255,255,.07)", edge = "rgba(255,255,255,.12)";
     let festive = false, dark = true;
-    const XMAS = ["#ff5a5f", "#3ddc84", "#ffc940"];
     let px = -1e4, py = -1e4, lastX = -1e4, lastY = -1e4;
 
     const readColors = () => {
@@ -106,12 +105,10 @@ export function PixelName({ text }: { text: string }) {
         const h = heat[i];
         if (h > 0.01) {
           hot = true;
-          // Christmas: cells glow in red / green / gold diagonal stripes
-          const glow = festive ? XMAS[((i % cols) + Math.floor(i / cols)) % 3] : accent;
           ctx.globalAlpha = Math.min(1, h);
-          ctx.fillStyle = glow;
+          ctx.fillStyle = accent;
           if (h > 0.55) {
-            ctx.shadowColor = glow;
+            ctx.shadowColor = accent;
             ctx.shadowBlur = 12 * h;
           }
           ctx.fillRect(x, y, s, s);
